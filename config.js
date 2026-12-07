@@ -22,6 +22,7 @@ servers: [
 			// SSL options
 			rejectUnauthorized: true,
 		},
+		usebinUrl: '', // set to a Usebin HTTP(S) origin to use HTTP for this provider
 		secure: false, // set to true to use SSL
 		user: '',
 		password: '',

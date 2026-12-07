@@ -13,6 +13,7 @@ This is a summarized list. Use `--help-full` to see a full list of options.
 
 Upload Server Options:
 
+      --usebin-url <url>   Post to a Usebin origin over HTTP(S)
   -h,  --host                Host/server to upload to.
   -P,  --port                Port to connect to (default 119 or 563 if `--ssl`
                              is specified)

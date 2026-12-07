@@ -29,6 +29,10 @@ var cliUtil = require('../cli/util');
 
 
 var servOptMap = {
+	'usebin-url': {
+		type: 'string',
+		keyMap: 'usebinUrl'
+	},
 	host: {
 		type: 'string',
 		alias: 'h'

@@ -13,6 +13,7 @@ This is a full list of options. Use `--help` to see a summarized version.
 
 Upload Server Options:
 
+      --usebin-url <url>   Post to a Usebin origin over HTTP(S)
   -h,  --host                Host/server to upload to. Prefix with `unix:` to
                              specify a Unix socket path.
                              SSL with Unix sockets requires NodeJS >= 0.12

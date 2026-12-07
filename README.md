@@ -336,3 +336,15 @@ License
 
 Nyuu is **Public Domain** or [CC0](https://creativecommons.org/publicdomain/zero/1.0/legalcode) (or equivalent) if PD isn’t recognised. Use her as you will, at your own risk of course
 (don’t come back crying if you lose a limb or two).
+
+## Posting through Usebin
+
+Use `--usebin-url` with a Usebin gateway that has a posting-capable NNTP provider. Set the gateway's `PostBearerToken` and supply the matching value through the `NYUU_USEBIN_TOKEN` environment variable. A private test gateway on loopback can omit the token.
+
+```sh
+node bin/nyuu.js --usebin-url https://useb.in -n 2 -k 1 -g alt.binaries.misc -o archive.nzb archive.7z
+```
+
+Nyuu submits the multipart yEnc segments over HTTP and writes their accepted Usenet Message-IDs to the NZB named by `-o`. Choose a newsgroup your upstream provider permits. If the gateway returns HTTP 413, reduce `--article-size`.
+
+Use `-n` to control upload concurrency and `-k` to enable post checks. An HTTP retry retains the original Message-ID. The client checks for an existing article before it treats a conflict as a successful retry. HTTPS is required outside loopback. For a full configuration file, set `usebinUrl` on the server entry. The HTTP transport requires Node.js 18 or later.
